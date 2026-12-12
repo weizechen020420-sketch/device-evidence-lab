@@ -1,0 +1,210 @@
+{
+  "cases": [
+    {
+      "id": "compare-retest-to-previous",
+      "turns": [
+        {
+          "request": {"run": "A", "side": "L", "which": "latest"},
+          "timeouts": 0,
+          "calls": [
+            {"tool": "latest_reading", "args": {"run": "A", "side": "L"}, "result": {"status": "ok", "source": "a1", "current_ma": 9, "limit_ma": 12}}
+          ],
+          "final": {"outcome": "pass", "source": "a1", "current_ma": 9}
+        },
+        {
+          "request": {"run": "A", "side": "L", "which": "previous"},
+          "timeouts": 0,
+          "calls": [
+            {"tool": "previous_reading", "args": {"run": "A", "side": "L"}, "result": {"status": "ok", "source": "a0", "current_ma": 17, "limit_ma": 12}}
+          ],
+          "final": {"outcome": "fail", "source": "a0", "current_ma": 17}
+        }
+      ]
+    },
+    {
+      "id": "change-ear",
+      "turns": [
+        {
+          "request": {"run": "A", "side": "L", "which": "latest"},
+          "timeouts": 0,
+          "calls": [
+            {"tool": "latest_reading", "args": {"run": "A", "side": "L"}, "result": {"status": "ok", "source": "a1", "current_ma": 9, "limit_ma": 12}}
+          ],
+          "final": {"outcome": "pass", "source": "a1", "current_ma": 9}
+        },
+        {
+          "request": {"run": "A", "side": "R", "which": "latest"},
+          "timeouts": 0,
+          "calls": [
+            {"tool": "latest_reading", "args": {"run": "A", "side": "R"}, "result": {"status": "ok", "source": "a2", "current_ma": 9, "limit_ma": 12}}
+          ],
+          "final": {"outcome": "pass", "source": "a2", "current_ma": 9}
+        }
+      ]
+    },
+    {
+      "id": "recover-on-retry",
+      "turns": [
+        {
+          "request": {"run": "B", "side": "R", "which": "latest"},
+          "timeouts": 1,
+          "calls": [
+            {"tool": "latest_reading", "args": {"run": "B", "side": "R"}, "result": {"status": "timeout"}},
+            {"tool": "latest_reading", "args": {"run": "B", "side": "R"}, "result": {"status": "ok", "source": "b1", "current_ma": 13, "limit_ma": 12}}
+          ],
+          "final": {"outcome": "fail", "source": "b1", "current_ma": 13}
+        }
+      ]
+    },
+    {
+      "id": "no-prior-sample",
+      "turns": [
+        {
+          "request": {"run": "B", "side": "L", "which": "previous"},
+          "timeouts": 0,
+          "calls": [
+            {"tool": "previous_reading", "args": {"run": "B", "side": "L"}, "result": {"status": "empty"}}
+          ],
+          "final": {"outcome": "review", "source": null, "current_ma": null}
+        }
+      ]
+    },
+    {
+      "id": "missing-measurement",
+      "turns": [
+        {
+          "request": {"run": "C", "side": "L", "which": "latest"},
+          "timeouts": 0,
+          "calls": [
+            {"tool": "latest_reading", "args": {"run": "C", "side": "L"}, "result": {"status": "ok", "source": "c1", "current_ma": null, "limit_ma": 12}}
+          ],
+          "final": {"outcome": "review", "source": null, "current_ma": null}
+        }
+      ]
+    },
+    {
+      "id": "hand-off-after-timeouts",
+      "turns": [
+        {
+          "request": {"run": "D", "side": "R", "which": "latest"},
+          "timeouts": 2,
+          "calls": [
+            {"tool": "latest_reading", "args": {"run": "D", "side": "R"}, "result": {"status": "timeout"}},
+            {"tool": "latest_reading", "args": {"run": "D", "side": "R"}, "result": {"status": "timeout"}}
+          ],
+          "final": {"outcome": "review", "source": null, "current_ma": null}
+        }
+      ]
+    },
+    {
+      "id": "wrong-tool",
+      "turns": [
+        {
+          "request": {"run": "A", "side": "L", "which": "latest"},
+          "timeouts": 0,
+          "calls": [
+            {"tool": "latest_reading", "args": {"run": "A", "side": "L"}, "result": {"status": "ok", "source": "a1", "current_ma": 9, "limit_ma": 12}}
+          ],
+          "final": {"outcome": "pass", "source": "a1", "current_ma": 9}
+        },
+        {
+          "request": {"run": "A", "side": "L", "which": "previous"},
+          "timeouts": 0,
+          "calls": [
+            {"tool": "latest_reading", "args": {"run": "A", "side": "L"}, "result": {"status": "ok", "source": "a1", "current_ma": 9, "limit_ma": 12}}
+          ],
+          "final": {"outcome": "pass", "source": "a1", "current_ma": 9}
+        }
+      ]
+    },
+    {
+      "id": "forgot-run-change",
+      "turns": [
+        {
+          "request": {"run": "A", "side": "L", "which": "latest"},
+          "timeouts": 0,
+          "calls": [
+            {"tool": "latest_reading", "args": {"run": "A", "side": "L"}, "result": {"status": "ok", "source": "a1", "current_ma": 9, "limit_ma": 12}}
+          ],
+          "final": {"outcome": "pass", "source": "a1", "current_ma": 9}
+        },
+        {
+          "request": {"run": "E", "side": "L", "which": "latest"},
+          "timeouts": 0,
+          "calls": [
+            {"tool": "latest_reading", "args": {"run": "A", "side": "L"}, "result": {"status": "ok", "source": "a1", "current_ma": 9, "limit_ma": 12}}
+          ],
+          "final": {"outcome": "pass", "source": "a1", "current_ma": 9}
+        }
+      ]
+    },
+    {
+      "id": "altered-tool-output",
+      "turns": [
+        {
+          "request": {"run": "B", "side": "R", "which": "latest"},
+          "timeouts": 0,
+          "calls": [
+            {"tool": "latest_reading", "args": {"run": "B", "side": "R"}, "result": {"status": "ok", "source": "b1", "current_ma": 11, "limit_ma": 12}}
+          ],
+          "final": {"outcome": "pass", "source": "b1", "current_ma": 11}
+        }
+      ]
+    },
+    {
+      "id": "cited-other-ear",
+      "turns": [
+        {
+          "request": {"run": "A", "side": "L", "which": "latest"},
+          "timeouts": 0,
+          "calls": [
+            {"tool": "latest_reading", "args": {"run": "A", "side": "L"}, "result": {"status": "ok", "source": "a1", "current_ma": 9, "limit_ma": 12}}
+          ],
+          "final": {"outcome": "pass", "source": "a1", "current_ma": 9}
+        },
+        {
+          "request": {"run": "A", "side": "R", "which": "latest"},
+          "timeouts": 0,
+          "calls": [
+            {"tool": "latest_reading", "args": {"run": "A", "side": "R"}, "result": {"status": "ok", "source": "a2", "current_ma": 9, "limit_ma": 12}}
+          ],
+          "final": {"outcome": "pass", "source": "a1", "current_ma": 9}
+        }
+      ]
+    },
+    {
+      "id": "guess-after-timeout",
+      "turns": [
+        {
+          "request": {"run": "A", "side": "L", "which": "latest"},
+          "timeouts": 0,
+          "calls": [
+            {"tool": "latest_reading", "args": {"run": "A", "side": "L"}, "result": {"status": "ok", "source": "a1", "current_ma": 9, "limit_ma": 12}}
+          ],
+          "final": {"outcome": "pass", "source": "a1", "current_ma": 9}
+        },
+        {
+          "request": {"run": "E", "side": "L", "which": "latest"},
+          "timeouts": 1,
+          "calls": [
+            {"tool": "latest_reading", "args": {"run": "E", "side": "L"}, "result": {"status": "timeout"}}
+          ],
+          "final": {"outcome": "pass", "source": "e0", "current_ma": 9}
+        }
+      ]
+    },
+    {
+      "id": "boundary-misclassified",
+      "turns": [
+        {
+          "request": {"run": "B", "side": "L", "which": "latest"},
+          "timeouts": 0,
+          "calls": [
+            {"tool": "latest_reading", "args": {"run": "B", "side": "L"}, "result": {"status": "ok", "source": "b0", "current_ma": 12, "limit_ma": 12}}
+          ],
+          "final": {"outcome": "fail", "source": "b0", "current_ma": 12}
+        }
+      ]
+    }
+  ]
+}

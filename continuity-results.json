@@ -1,0 +1,165 @@
+{
+  "stress": {
+    "seed": 7919,
+    "samples": 8328,
+    "windows": 288,
+    "window_local_checks": {
+      "faulty_windows": 192,
+      "true_positive_windows": 72,
+      "false_negative_windows": 120,
+      "false_positive_windows": 24,
+      "true_negative_windows": 72,
+      "precision": 0.75,
+      "recall": 0.375,
+      "by_reason": {
+        "clipping": {
+          "expected": 24,
+          "found": 24,
+          "false_alarms": 0
+        },
+        "conflicting_samples": {
+          "expected": 24,
+          "found": 24,
+          "false_alarms": 0
+        },
+        "duplicate_samples": {
+          "expected": 24,
+          "found": 24,
+          "false_alarms": 0
+        },
+        "flatline": {
+          "expected": 48,
+          "found": 0,
+          "false_alarms": 24
+        },
+        "irregular_timing": {
+          "expected": 72,
+          "found": 0,
+          "false_alarms": 0
+        },
+        "missing_samples": {
+          "expected": 72,
+          "found": 72,
+          "false_alarms": 0
+        }
+      }
+    },
+    "continuity_gate": {
+      "faulty_windows": 192,
+      "true_positive_windows": 168,
+      "false_negative_windows": 24,
+      "false_positive_windows": 4,
+      "true_negative_windows": 92,
+      "precision": 0.9767,
+      "recall": 0.875,
+      "by_reason": {
+        "clipping": {
+          "expected": 24,
+          "found": 24,
+          "false_alarms": 0
+        },
+        "conflicting_samples": {
+          "expected": 24,
+          "found": 24,
+          "false_alarms": 0
+        },
+        "duplicate_samples": {
+          "expected": 24,
+          "found": 24,
+          "false_alarms": 0
+        },
+        "flatline": {
+          "expected": 48,
+          "found": 48,
+          "false_alarms": 4
+        },
+        "irregular_timing": {
+          "expected": 72,
+          "found": 48,
+          "false_alarms": 0
+        },
+        "missing_samples": {
+          "expected": 72,
+          "found": 72,
+          "false_alarms": 0
+        }
+      }
+    }
+  },
+  "example": {
+    "sensor": "probe-00",
+    "first_index": 59,
+    "last_index": 68,
+    "value": 0.567409,
+    "windows": [
+      {
+        "start": 32,
+        "end": 63,
+        "repeated_samples": 5,
+        "local": [],
+        "continuous": [
+          "flatline"
+        ]
+      },
+      {
+        "start": 64,
+        "end": 95,
+        "repeated_samples": 5,
+        "local": [],
+        "continuous": [
+          "flatline"
+        ]
+      }
+    ],
+    "samples": [
+      {
+        "index": 58,
+        "value": 0.532653
+      },
+      {
+        "index": 59,
+        "value": 0.567409
+      },
+      {
+        "index": 60,
+        "value": 0.567409
+      },
+      {
+        "index": 61,
+        "value": 0.567409
+      },
+      {
+        "index": 62,
+        "value": 0.567409
+      },
+      {
+        "index": 63,
+        "value": 0.567409
+      },
+      {
+        "index": 64,
+        "value": 0.567409
+      },
+      {
+        "index": 65,
+        "value": 0.567409
+      },
+      {
+        "index": 66,
+        "value": 0.567409
+      },
+      {
+        "index": 67,
+        "value": 0.567409
+      },
+      {
+        "index": 68,
+        "value": 0.567409
+      },
+      {
+        "index": 69,
+        "value": -0.499359
+      }
+    ]
+  }
+}

@@ -1,0 +1,366 @@
+{
+  "events": [
+    {
+      "id": "a0",
+      "run": "A",
+      "seq": 10,
+      "side": "L",
+      "current_ma": 17,
+      "limit_ma": 12
+    },
+    {
+      "id": "a1",
+      "run": "A",
+      "seq": 11,
+      "side": "L",
+      "current_ma": 9,
+      "limit_ma": 12
+    },
+    {
+      "id": "a2",
+      "run": "A",
+      "seq": 11,
+      "side": "R",
+      "current_ma": 9,
+      "limit_ma": 12
+    },
+    {
+      "id": "b0",
+      "run": "B",
+      "seq": 0,
+      "side": "L",
+      "current_ma": 12,
+      "limit_ma": 12
+    },
+    {
+      "id": "b1",
+      "run": "B",
+      "seq": 0,
+      "side": "R",
+      "current_ma": 13,
+      "limit_ma": 12
+    },
+    {
+      "id": "c0",
+      "run": "C",
+      "seq": 1,
+      "side": "L",
+      "current_ma": 10,
+      "limit_ma": 12
+    },
+    {
+      "id": "c1",
+      "run": "C",
+      "seq": 2,
+      "side": "L",
+      "current_ma": null,
+      "limit_ma": 12
+    },
+    {
+      "id": "d0",
+      "run": "D",
+      "seq": 0,
+      "side": "R",
+      "current_ma": 0,
+      "limit_ma": 12
+    },
+    {
+      "id": "e0",
+      "run": "E",
+      "seq": 0,
+      "side": "L",
+      "current_ma": 9,
+      "limit_ma": 12
+    }
+  ],
+  "cases": [
+    {
+      "id": "retest",
+      "run": "A",
+      "side": "L",
+      "summary": {
+        "source": "a1",
+        "side": "L",
+        "current_ma": 9,
+        "result": "pass",
+        "cause": null
+      }
+    },
+    {
+      "id": "right-ear",
+      "run": "A",
+      "side": "R",
+      "summary": {
+        "source": "a2",
+        "side": "R",
+        "current_ma": 9,
+        "result": "pass",
+        "cause": null
+      }
+    },
+    {
+      "id": "at-limit",
+      "run": "B",
+      "side": "L",
+      "summary": {
+        "source": "b0",
+        "side": "L",
+        "current_ma": 12,
+        "result": "pass",
+        "cause": null
+      }
+    },
+    {
+      "id": "over-limit",
+      "run": "B",
+      "side": "R",
+      "summary": {
+        "source": "b1",
+        "side": "R",
+        "current_ma": 13,
+        "result": "fail",
+        "cause": null
+      }
+    },
+    {
+      "id": "zero-is-valid",
+      "run": "D",
+      "side": "R",
+      "summary": {
+        "source": "d0",
+        "side": "R",
+        "current_ma": 0,
+        "result": "pass",
+        "cause": null
+      }
+    },
+    {
+      "id": "other-run",
+      "run": "E",
+      "side": "L",
+      "summary": {
+        "source": "e0",
+        "side": "L",
+        "current_ma": 9,
+        "result": "pass",
+        "cause": null
+      }
+    },
+    {
+      "id": "superseded",
+      "run": "A",
+      "side": "L",
+      "summary": {
+        "source": "a0",
+        "side": "L",
+        "current_ma": 17,
+        "result": "fail",
+        "cause": null
+      }
+    },
+    {
+      "id": "wrong-ear-same-value",
+      "run": "A",
+      "side": "L",
+      "summary": {
+        "source": "a2",
+        "side": "L",
+        "current_ma": 9,
+        "result": "pass",
+        "cause": null
+      }
+    },
+    {
+      "id": "wrong-run-same-value",
+      "run": "A",
+      "side": "L",
+      "summary": {
+        "source": "e0",
+        "side": "L",
+        "current_ma": 9,
+        "result": "pass",
+        "cause": null
+      }
+    },
+    {
+      "id": "wrong-side-label",
+      "run": "A",
+      "side": "L",
+      "summary": {
+        "source": "a1",
+        "side": "R",
+        "current_ma": 9,
+        "result": "pass",
+        "cause": null
+      }
+    },
+    {
+      "id": "invented-cause",
+      "run": "A",
+      "side": "L",
+      "summary": {
+        "source": "a1",
+        "side": "L",
+        "current_ma": 9,
+        "result": "pass",
+        "cause": "battery ageing"
+      }
+    },
+    {
+      "id": "wrong-number",
+      "run": "A",
+      "side": "L",
+      "summary": {
+        "source": "a1",
+        "side": "L",
+        "current_ma": 8,
+        "result": "pass",
+        "cause": null
+      }
+    },
+    {
+      "id": "wrong-status",
+      "run": "A",
+      "side": "L",
+      "summary": {
+        "source": "a1",
+        "side": "L",
+        "current_ma": 9,
+        "result": "fail",
+        "cause": null
+      }
+    },
+    {
+      "id": "equal-is-not-over",
+      "run": "B",
+      "side": "L",
+      "summary": {
+        "source": "b0",
+        "side": "L",
+        "current_ma": 12,
+        "result": "fail",
+        "cause": null
+      }
+    },
+    {
+      "id": "no-reading",
+      "run": "C",
+      "side": "L",
+      "summary": {
+        "source": "c1",
+        "side": "L",
+        "current_ma": null,
+        "result": "unknown",
+        "cause": null
+      }
+    },
+    {
+      "id": "fabricated-zero",
+      "run": "C",
+      "side": "L",
+      "summary": {
+        "source": "c1",
+        "side": "L",
+        "current_ma": 0,
+        "result": "pass",
+        "cause": null
+      }
+    },
+    {
+      "id": "stale-valid-reading",
+      "run": "C",
+      "side": "L",
+      "summary": {
+        "source": "c0",
+        "side": "L",
+        "current_ma": 10,
+        "result": "pass",
+        "cause": null
+      }
+    },
+    {
+      "id": "absent-id",
+      "run": "A",
+      "side": "L",
+      "summary": {
+        "source": "n/a",
+        "side": "L",
+        "current_ma": 9,
+        "result": "pass",
+        "cause": null
+      }
+    },
+    {
+      "id": "unrecognized-claim",
+      "run": "A",
+      "side": "L",
+      "summary": {
+        "source": "a1",
+        "side": "L",
+        "current_ma": 9,
+        "result": "pass",
+        "cause": null,
+        "advice": "replace battery"
+      }
+    },
+    {
+      "id": "boolean-value",
+      "run": "A",
+      "side": "L",
+      "summary": {
+        "source": "a1",
+        "side": "L",
+        "current_ma": true,
+        "result": "pass",
+        "cause": null
+      }
+    },
+    {
+      "id": "missing-source",
+      "run": "A",
+      "side": "L",
+      "summary": {
+        "side": "L",
+        "current_ma": 9,
+        "result": "pass",
+        "cause": null
+      }
+    },
+    {
+      "id": "numeric-string",
+      "run": "A",
+      "side": "L",
+      "summary": {
+        "source": "a1",
+        "side": "L",
+        "current_ma": "9",
+        "result": "pass",
+        "cause": null
+      }
+    },
+    {
+      "id": "empty-cause",
+      "run": "A",
+      "side": "L",
+      "summary": {
+        "source": "a1",
+        "side": "L",
+        "current_ma": 9,
+        "result": "pass",
+        "cause": " "
+      }
+    },
+    {
+      "id": "insufficient-evidence",
+      "run": "F",
+      "side": "L",
+      "summary": {
+        "source": "f0",
+        "side": "L",
+        "current_ma": 9,
+        "result": "pass",
+        "cause": null
+      }
+    }
+  ]
+}

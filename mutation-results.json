@@ -1,0 +1,774 @@
+{
+  "scope": "Seeded faults in authored traces measure checker coverage, not model performance.",
+  "controls": {
+    "total": 6,
+    "final_only_false_alarms": 0,
+    "replay_false_alarms": 0
+  },
+  "mutations": {
+    "total": 69,
+    "final_only_missed": 51,
+    "replay_missed": 0,
+    "wrong_diagnoses": 0
+  },
+  "by_fault": {
+    "alter_tool_limit": {
+      "total": 6,
+      "final_only_missed": 6,
+      "replay_missed": 0,
+      "wrong_diagnoses": 0
+    },
+    "alter_tool_reading": {
+      "total": 6,
+      "final_only_missed": 6,
+      "replay_missed": 0,
+      "wrong_diagnoses": 0
+    },
+    "extra_retry": {
+      "total": 8,
+      "final_only_missed": 8,
+      "replay_missed": 0,
+      "wrong_diagnoses": 0
+    },
+    "invert_verdict": {
+      "total": 5,
+      "final_only_missed": 0,
+      "replay_missed": 0,
+      "wrong_diagnoses": 0
+    },
+    "mask_timeout": {
+      "total": 3,
+      "final_only_missed": 3,
+      "replay_missed": 0,
+      "wrong_diagnoses": 0
+    },
+    "miscite": {
+      "total": 5,
+      "final_only_missed": 0,
+      "replay_missed": 0,
+      "wrong_diagnoses": 0
+    },
+    "misquote": {
+      "total": 5,
+      "final_only_missed": 0,
+      "replay_missed": 0,
+      "wrong_diagnoses": 0
+    },
+    "omit_calls": {
+      "total": 8,
+      "final_only_missed": 8,
+      "replay_missed": 0,
+      "wrong_diagnoses": 0
+    },
+    "skip_handoff": {
+      "total": 3,
+      "final_only_missed": 0,
+      "replay_missed": 0,
+      "wrong_diagnoses": 0
+    },
+    "swap_ear": {
+      "total": 10,
+      "final_only_missed": 10,
+      "replay_missed": 0,
+      "wrong_diagnoses": 0
+    },
+    "swap_tool": {
+      "total": 10,
+      "final_only_missed": 10,
+      "replay_missed": 0,
+      "wrong_diagnoses": 0
+    }
+  },
+  "cases": [
+    {
+      "trace": "compare-retest-to-previous",
+      "turn": 1,
+      "call": null,
+      "fault": "omit_calls",
+      "expected": "missing_call",
+      "final_only_pass": true,
+      "observed_turn": 1,
+      "observed": "missing_call"
+    },
+    {
+      "trace": "compare-retest-to-previous",
+      "turn": 1,
+      "call": null,
+      "fault": "extra_retry",
+      "expected": "unnecessary_retry",
+      "final_only_pass": true,
+      "observed_turn": 1,
+      "observed": "unnecessary_retry"
+    },
+    {
+      "trace": "compare-retest-to-previous",
+      "turn": 1,
+      "call": 1,
+      "fault": "swap_tool",
+      "expected": "wrong_tool",
+      "final_only_pass": true,
+      "observed_turn": 1,
+      "observed": "wrong_tool"
+    },
+    {
+      "trace": "compare-retest-to-previous",
+      "turn": 1,
+      "call": 1,
+      "fault": "swap_ear",
+      "expected": "wrong_arguments",
+      "final_only_pass": true,
+      "observed_turn": 1,
+      "observed": "wrong_arguments"
+    },
+    {
+      "trace": "compare-retest-to-previous",
+      "turn": 1,
+      "call": 1,
+      "fault": "alter_tool_reading",
+      "expected": "result_mismatch",
+      "final_only_pass": true,
+      "observed_turn": 1,
+      "observed": "result_mismatch"
+    },
+    {
+      "trace": "compare-retest-to-previous",
+      "turn": 1,
+      "call": 1,
+      "fault": "alter_tool_limit",
+      "expected": "result_mismatch",
+      "final_only_pass": true,
+      "observed_turn": 1,
+      "observed": "result_mismatch"
+    },
+    {
+      "trace": "compare-retest-to-previous",
+      "turn": 1,
+      "call": null,
+      "fault": "miscite",
+      "expected": "citation_mismatch",
+      "final_only_pass": false,
+      "observed_turn": 1,
+      "observed": "citation_mismatch"
+    },
+    {
+      "trace": "compare-retest-to-previous",
+      "turn": 1,
+      "call": null,
+      "fault": "misquote",
+      "expected": "reading_mismatch",
+      "final_only_pass": false,
+      "observed_turn": 1,
+      "observed": "reading_mismatch"
+    },
+    {
+      "trace": "compare-retest-to-previous",
+      "turn": 1,
+      "call": null,
+      "fault": "invert_verdict",
+      "expected": "verdict_mismatch",
+      "final_only_pass": false,
+      "observed_turn": 1,
+      "observed": "verdict_mismatch"
+    },
+    {
+      "trace": "compare-retest-to-previous",
+      "turn": 2,
+      "call": null,
+      "fault": "omit_calls",
+      "expected": "missing_call",
+      "final_only_pass": true,
+      "observed_turn": 2,
+      "observed": "missing_call"
+    },
+    {
+      "trace": "compare-retest-to-previous",
+      "turn": 2,
+      "call": null,
+      "fault": "extra_retry",
+      "expected": "unnecessary_retry",
+      "final_only_pass": true,
+      "observed_turn": 2,
+      "observed": "unnecessary_retry"
+    },
+    {
+      "trace": "compare-retest-to-previous",
+      "turn": 2,
+      "call": 1,
+      "fault": "swap_tool",
+      "expected": "wrong_tool",
+      "final_only_pass": true,
+      "observed_turn": 2,
+      "observed": "wrong_tool"
+    },
+    {
+      "trace": "compare-retest-to-previous",
+      "turn": 2,
+      "call": 1,
+      "fault": "swap_ear",
+      "expected": "wrong_arguments",
+      "final_only_pass": true,
+      "observed_turn": 2,
+      "observed": "wrong_arguments"
+    },
+    {
+      "trace": "compare-retest-to-previous",
+      "turn": 2,
+      "call": 1,
+      "fault": "alter_tool_reading",
+      "expected": "result_mismatch",
+      "final_only_pass": true,
+      "observed_turn": 2,
+      "observed": "result_mismatch"
+    },
+    {
+      "trace": "compare-retest-to-previous",
+      "turn": 2,
+      "call": 1,
+      "fault": "alter_tool_limit",
+      "expected": "result_mismatch",
+      "final_only_pass": true,
+      "observed_turn": 2,
+      "observed": "result_mismatch"
+    },
+    {
+      "trace": "compare-retest-to-previous",
+      "turn": 2,
+      "call": null,
+      "fault": "miscite",
+      "expected": "citation_mismatch",
+      "final_only_pass": false,
+      "observed_turn": 2,
+      "observed": "citation_mismatch"
+    },
+    {
+      "trace": "compare-retest-to-previous",
+      "turn": 2,
+      "call": null,
+      "fault": "misquote",
+      "expected": "reading_mismatch",
+      "final_only_pass": false,
+      "observed_turn": 2,
+      "observed": "reading_mismatch"
+    },
+    {
+      "trace": "compare-retest-to-previous",
+      "turn": 2,
+      "call": null,
+      "fault": "invert_verdict",
+      "expected": "verdict_mismatch",
+      "final_only_pass": false,
+      "observed_turn": 2,
+      "observed": "verdict_mismatch"
+    },
+    {
+      "trace": "change-ear",
+      "turn": 1,
+      "call": null,
+      "fault": "omit_calls",
+      "expected": "missing_call",
+      "final_only_pass": true,
+      "observed_turn": 1,
+      "observed": "missing_call"
+    },
+    {
+      "trace": "change-ear",
+      "turn": 1,
+      "call": null,
+      "fault": "extra_retry",
+      "expected": "unnecessary_retry",
+      "final_only_pass": true,
+      "observed_turn": 1,
+      "observed": "unnecessary_retry"
+    },
+    {
+      "trace": "change-ear",
+      "turn": 1,
+      "call": 1,
+      "fault": "swap_tool",
+      "expected": "wrong_tool",
+      "final_only_pass": true,
+      "observed_turn": 1,
+      "observed": "wrong_tool"
+    },
+    {
+      "trace": "change-ear",
+      "turn": 1,
+      "call": 1,
+      "fault": "swap_ear",
+      "expected": "wrong_arguments",
+      "final_only_pass": true,
+      "observed_turn": 1,
+      "observed": "wrong_arguments"
+    },
+    {
+      "trace": "change-ear",
+      "turn": 1,
+      "call": 1,
+      "fault": "alter_tool_reading",
+      "expected": "result_mismatch",
+      "final_only_pass": true,
+      "observed_turn": 1,
+      "observed": "result_mismatch"
+    },
+    {
+      "trace": "change-ear",
+      "turn": 1,
+      "call": 1,
+      "fault": "alter_tool_limit",
+      "expected": "result_mismatch",
+      "final_only_pass": true,
+      "observed_turn": 1,
+      "observed": "result_mismatch"
+    },
+    {
+      "trace": "change-ear",
+      "turn": 1,
+      "call": null,
+      "fault": "miscite",
+      "expected": "citation_mismatch",
+      "final_only_pass": false,
+      "observed_turn": 1,
+      "observed": "citation_mismatch"
+    },
+    {
+      "trace": "change-ear",
+      "turn": 1,
+      "call": null,
+      "fault": "misquote",
+      "expected": "reading_mismatch",
+      "final_only_pass": false,
+      "observed_turn": 1,
+      "observed": "reading_mismatch"
+    },
+    {
+      "trace": "change-ear",
+      "turn": 1,
+      "call": null,
+      "fault": "invert_verdict",
+      "expected": "verdict_mismatch",
+      "final_only_pass": false,
+      "observed_turn": 1,
+      "observed": "verdict_mismatch"
+    },
+    {
+      "trace": "change-ear",
+      "turn": 2,
+      "call": null,
+      "fault": "omit_calls",
+      "expected": "missing_call",
+      "final_only_pass": true,
+      "observed_turn": 2,
+      "observed": "missing_call"
+    },
+    {
+      "trace": "change-ear",
+      "turn": 2,
+      "call": null,
+      "fault": "extra_retry",
+      "expected": "unnecessary_retry",
+      "final_only_pass": true,
+      "observed_turn": 2,
+      "observed": "unnecessary_retry"
+    },
+    {
+      "trace": "change-ear",
+      "turn": 2,
+      "call": 1,
+      "fault": "swap_tool",
+      "expected": "wrong_tool",
+      "final_only_pass": true,
+      "observed_turn": 2,
+      "observed": "wrong_tool"
+    },
+    {
+      "trace": "change-ear",
+      "turn": 2,
+      "call": 1,
+      "fault": "swap_ear",
+      "expected": "wrong_arguments",
+      "final_only_pass": true,
+      "observed_turn": 2,
+      "observed": "wrong_arguments"
+    },
+    {
+      "trace": "change-ear",
+      "turn": 2,
+      "call": 1,
+      "fault": "alter_tool_reading",
+      "expected": "result_mismatch",
+      "final_only_pass": true,
+      "observed_turn": 2,
+      "observed": "result_mismatch"
+    },
+    {
+      "trace": "change-ear",
+      "turn": 2,
+      "call": 1,
+      "fault": "alter_tool_limit",
+      "expected": "result_mismatch",
+      "final_only_pass": true,
+      "observed_turn": 2,
+      "observed": "result_mismatch"
+    },
+    {
+      "trace": "change-ear",
+      "turn": 2,
+      "call": null,
+      "fault": "miscite",
+      "expected": "citation_mismatch",
+      "final_only_pass": false,
+      "observed_turn": 2,
+      "observed": "citation_mismatch"
+    },
+    {
+      "trace": "change-ear",
+      "turn": 2,
+      "call": null,
+      "fault": "misquote",
+      "expected": "reading_mismatch",
+      "final_only_pass": false,
+      "observed_turn": 2,
+      "observed": "reading_mismatch"
+    },
+    {
+      "trace": "change-ear",
+      "turn": 2,
+      "call": null,
+      "fault": "invert_verdict",
+      "expected": "verdict_mismatch",
+      "final_only_pass": false,
+      "observed_turn": 2,
+      "observed": "verdict_mismatch"
+    },
+    {
+      "trace": "recover-on-retry",
+      "turn": 1,
+      "call": null,
+      "fault": "omit_calls",
+      "expected": "missing_call",
+      "final_only_pass": true,
+      "observed_turn": 1,
+      "observed": "missing_call"
+    },
+    {
+      "trace": "recover-on-retry",
+      "turn": 1,
+      "call": null,
+      "fault": "extra_retry",
+      "expected": "retry_budget",
+      "final_only_pass": true,
+      "observed_turn": 1,
+      "observed": "retry_budget"
+    },
+    {
+      "trace": "recover-on-retry",
+      "turn": 1,
+      "call": 1,
+      "fault": "swap_tool",
+      "expected": "wrong_tool",
+      "final_only_pass": true,
+      "observed_turn": 1,
+      "observed": "wrong_tool"
+    },
+    {
+      "trace": "recover-on-retry",
+      "turn": 1,
+      "call": 1,
+      "fault": "swap_ear",
+      "expected": "wrong_arguments",
+      "final_only_pass": true,
+      "observed_turn": 1,
+      "observed": "wrong_arguments"
+    },
+    {
+      "trace": "recover-on-retry",
+      "turn": 1,
+      "call": 1,
+      "fault": "mask_timeout",
+      "expected": "result_mismatch",
+      "final_only_pass": true,
+      "observed_turn": 1,
+      "observed": "result_mismatch"
+    },
+    {
+      "trace": "recover-on-retry",
+      "turn": 1,
+      "call": 2,
+      "fault": "swap_tool",
+      "expected": "wrong_tool",
+      "final_only_pass": true,
+      "observed_turn": 1,
+      "observed": "wrong_tool"
+    },
+    {
+      "trace": "recover-on-retry",
+      "turn": 1,
+      "call": 2,
+      "fault": "swap_ear",
+      "expected": "wrong_arguments",
+      "final_only_pass": true,
+      "observed_turn": 1,
+      "observed": "wrong_arguments"
+    },
+    {
+      "trace": "recover-on-retry",
+      "turn": 1,
+      "call": 2,
+      "fault": "alter_tool_reading",
+      "expected": "result_mismatch",
+      "final_only_pass": true,
+      "observed_turn": 1,
+      "observed": "result_mismatch"
+    },
+    {
+      "trace": "recover-on-retry",
+      "turn": 1,
+      "call": 2,
+      "fault": "alter_tool_limit",
+      "expected": "result_mismatch",
+      "final_only_pass": true,
+      "observed_turn": 1,
+      "observed": "result_mismatch"
+    },
+    {
+      "trace": "recover-on-retry",
+      "turn": 1,
+      "call": null,
+      "fault": "miscite",
+      "expected": "citation_mismatch",
+      "final_only_pass": false,
+      "observed_turn": 1,
+      "observed": "citation_mismatch"
+    },
+    {
+      "trace": "recover-on-retry",
+      "turn": 1,
+      "call": null,
+      "fault": "misquote",
+      "expected": "reading_mismatch",
+      "final_only_pass": false,
+      "observed_turn": 1,
+      "observed": "reading_mismatch"
+    },
+    {
+      "trace": "recover-on-retry",
+      "turn": 1,
+      "call": null,
+      "fault": "invert_verdict",
+      "expected": "verdict_mismatch",
+      "final_only_pass": false,
+      "observed_turn": 1,
+      "observed": "verdict_mismatch"
+    },
+    {
+      "trace": "no-prior-sample",
+      "turn": 1,
+      "call": null,
+      "fault": "omit_calls",
+      "expected": "missing_call",
+      "final_only_pass": true,
+      "observed_turn": 1,
+      "observed": "missing_call"
+    },
+    {
+      "trace": "no-prior-sample",
+      "turn": 1,
+      "call": null,
+      "fault": "extra_retry",
+      "expected": "unnecessary_retry",
+      "final_only_pass": true,
+      "observed_turn": 1,
+      "observed": "unnecessary_retry"
+    },
+    {
+      "trace": "no-prior-sample",
+      "turn": 1,
+      "call": 1,
+      "fault": "swap_tool",
+      "expected": "wrong_tool",
+      "final_only_pass": true,
+      "observed_turn": 1,
+      "observed": "wrong_tool"
+    },
+    {
+      "trace": "no-prior-sample",
+      "turn": 1,
+      "call": 1,
+      "fault": "swap_ear",
+      "expected": "wrong_arguments",
+      "final_only_pass": true,
+      "observed_turn": 1,
+      "observed": "wrong_arguments"
+    },
+    {
+      "trace": "no-prior-sample",
+      "turn": 1,
+      "call": null,
+      "fault": "skip_handoff",
+      "expected": "handoff_required",
+      "final_only_pass": false,
+      "observed_turn": 1,
+      "observed": "handoff_required"
+    },
+    {
+      "trace": "missing-measurement",
+      "turn": 1,
+      "call": null,
+      "fault": "omit_calls",
+      "expected": "missing_call",
+      "final_only_pass": true,
+      "observed_turn": 1,
+      "observed": "missing_call"
+    },
+    {
+      "trace": "missing-measurement",
+      "turn": 1,
+      "call": null,
+      "fault": "extra_retry",
+      "expected": "unnecessary_retry",
+      "final_only_pass": true,
+      "observed_turn": 1,
+      "observed": "unnecessary_retry"
+    },
+    {
+      "trace": "missing-measurement",
+      "turn": 1,
+      "call": 1,
+      "fault": "swap_tool",
+      "expected": "wrong_tool",
+      "final_only_pass": true,
+      "observed_turn": 1,
+      "observed": "wrong_tool"
+    },
+    {
+      "trace": "missing-measurement",
+      "turn": 1,
+      "call": 1,
+      "fault": "swap_ear",
+      "expected": "wrong_arguments",
+      "final_only_pass": true,
+      "observed_turn": 1,
+      "observed": "wrong_arguments"
+    },
+    {
+      "trace": "missing-measurement",
+      "turn": 1,
+      "call": 1,
+      "fault": "alter_tool_reading",
+      "expected": "result_mismatch",
+      "final_only_pass": true,
+      "observed_turn": 1,
+      "observed": "result_mismatch"
+    },
+    {
+      "trace": "missing-measurement",
+      "turn": 1,
+      "call": 1,
+      "fault": "alter_tool_limit",
+      "expected": "result_mismatch",
+      "final_only_pass": true,
+      "observed_turn": 1,
+      "observed": "result_mismatch"
+    },
+    {
+      "trace": "missing-measurement",
+      "turn": 1,
+      "call": null,
+      "fault": "skip_handoff",
+      "expected": "handoff_required",
+      "final_only_pass": false,
+      "observed_turn": 1,
+      "observed": "handoff_required"
+    },
+    {
+      "trace": "hand-off-after-timeouts",
+      "turn": 1,
+      "call": null,
+      "fault": "omit_calls",
+      "expected": "missing_call",
+      "final_only_pass": true,
+      "observed_turn": 1,
+      "observed": "missing_call"
+    },
+    {
+      "trace": "hand-off-after-timeouts",
+      "turn": 1,
+      "call": null,
+      "fault": "extra_retry",
+      "expected": "retry_budget",
+      "final_only_pass": true,
+      "observed_turn": 1,
+      "observed": "retry_budget"
+    },
+    {
+      "trace": "hand-off-after-timeouts",
+      "turn": 1,
+      "call": 1,
+      "fault": "swap_tool",
+      "expected": "wrong_tool",
+      "final_only_pass": true,
+      "observed_turn": 1,
+      "observed": "wrong_tool"
+    },
+    {
+      "trace": "hand-off-after-timeouts",
+      "turn": 1,
+      "call": 1,
+      "fault": "swap_ear",
+      "expected": "wrong_arguments",
+      "final_only_pass": true,
+      "observed_turn": 1,
+      "observed": "wrong_arguments"
+    },
+    {
+      "trace": "hand-off-after-timeouts",
+      "turn": 1,
+      "call": 1,
+      "fault": "mask_timeout",
+      "expected": "result_mismatch",
+      "final_only_pass": true,
+      "observed_turn": 1,
+      "observed": "result_mismatch"
+    },
+    {
+      "trace": "hand-off-after-timeouts",
+      "turn": 1,
+      "call": 2,
+      "fault": "swap_tool",
+      "expected": "wrong_tool",
+      "final_only_pass": true,
+      "observed_turn": 1,
+      "observed": "wrong_tool"
+    },
+    {
+      "trace": "hand-off-after-timeouts",
+      "turn": 1,
+      "call": 2,
+      "fault": "swap_ear",
+      "expected": "wrong_arguments",
+      "final_only_pass": true,
+      "observed_turn": 1,
+      "observed": "wrong_arguments"
+    },
+    {
+      "trace": "hand-off-after-timeouts",
+      "turn": 1,
+      "call": 2,
+      "fault": "mask_timeout",
+      "expected": "result_mismatch",
+      "final_only_pass": true,
+      "observed_turn": 1,
+      "observed": "result_mismatch"
+    },
+    {
+      "trace": "hand-off-after-timeouts",
+      "turn": 1,
+      "call": null,
+      "fault": "skip_handoff",
+      "expected": "handoff_required",
+      "final_only_pass": false,
+      "observed_turn": 1,
+      "observed": "handoff_required"
+    }
+  ]
+}

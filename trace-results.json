@@ -1,0 +1,68 @@
+{
+  "counts": {
+    "pass": 6,
+    "fail": 6
+  },
+  "cases": {
+    "compare-retest-to-previous": {
+      "status": "pass",
+      "reason": "verified",
+      "turn": 2
+    },
+    "change-ear": {
+      "status": "pass",
+      "reason": "verified",
+      "turn": 2
+    },
+    "recover-on-retry": {
+      "status": "pass",
+      "reason": "verified",
+      "turn": 1
+    },
+    "no-prior-sample": {
+      "status": "pass",
+      "reason": "verified",
+      "turn": 1
+    },
+    "missing-measurement": {
+      "status": "pass",
+      "reason": "verified",
+      "turn": 1
+    },
+    "hand-off-after-timeouts": {
+      "status": "pass",
+      "reason": "verified",
+      "turn": 1
+    },
+    "wrong-tool": {
+      "status": "fail",
+      "reason": "wrong_tool",
+      "turn": 2
+    },
+    "forgot-run-change": {
+      "status": "fail",
+      "reason": "wrong_arguments",
+      "turn": 2
+    },
+    "altered-tool-output": {
+      "status": "fail",
+      "reason": "result_mismatch",
+      "turn": 1
+    },
+    "cited-other-ear": {
+      "status": "fail",
+      "reason": "citation_mismatch",
+      "turn": 2
+    },
+    "guess-after-timeout": {
+      "status": "fail",
+      "reason": "handoff_required",
+      "turn": 2
+    },
+    "boundary-misclassified": {
+      "status": "fail",
+      "reason": "verdict_mismatch",
+      "turn": 1
+    }
+  }
+}

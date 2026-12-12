@@ -1,0 +1,334 @@
+{
+  "scope": "Synthetic reconstruction of monitoring scenarios. No original site CSV.",
+  "policy": {
+    "interval_s": 10,
+    "max_delay_s": 5,
+    "temperature_c_inclusive": [
+      -10,
+      60
+    ],
+    "keep": "Earliest arrival per snapshot and sample time, then first CSV line."
+  },
+  "csv_sha256": "9b5a75ec1d8f5c06bef852dd6cc7392303fa89e154bd3a7f25059ee46cb5212b",
+  "totals": {
+    "planned": 267,
+    "rows": 260,
+    "received": 258,
+    "missing": 9,
+    "duplicates": 2,
+    "blank_temperature": 3,
+    "out_of_range": 8,
+    "late": 15
+  },
+  "snapshots": {
+    "outage": {
+      "planned": 33,
+      "rows": 24,
+      "received": 24,
+      "missing": 9,
+      "duplicates": 0,
+      "blank_temperature": 0,
+      "out_of_range": 0,
+      "late": 0
+    },
+    "recovery": {
+      "planned": 45,
+      "rows": 47,
+      "received": 45,
+      "missing": 0,
+      "duplicates": 2,
+      "blank_temperature": 0,
+      "out_of_range": 0,
+      "late": 0
+    },
+    "normal": {
+      "planned": 57,
+      "rows": 57,
+      "received": 57,
+      "missing": 0,
+      "duplicates": 0,
+      "blank_temperature": 0,
+      "out_of_range": 0,
+      "late": 0
+    },
+    "blank_temperature": {
+      "planned": 36,
+      "rows": 36,
+      "received": 36,
+      "missing": 0,
+      "duplicates": 0,
+      "blank_temperature": 3,
+      "out_of_range": 0,
+      "late": 0
+    },
+    "out_of_range": {
+      "planned": 48,
+      "rows": 48,
+      "received": 48,
+      "missing": 0,
+      "duplicates": 0,
+      "blank_temperature": 0,
+      "out_of_range": 8,
+      "late": 0
+    },
+    "late": {
+      "planned": 48,
+      "rows": 48,
+      "received": 48,
+      "missing": 0,
+      "duplicates": 0,
+      "blank_temperature": 0,
+      "out_of_range": 0,
+      "late": 15
+    }
+  },
+  "findings": [
+    {
+      "snapshot": "blank_temperature",
+      "sample_s": 20,
+      "source_line": 132,
+      "kind": "blank_temperature"
+    },
+    {
+      "snapshot": "blank_temperature",
+      "sample_s": 170,
+      "source_line": 147,
+      "kind": "blank_temperature"
+    },
+    {
+      "snapshot": "blank_temperature",
+      "sample_s": 300,
+      "source_line": 160,
+      "kind": "blank_temperature"
+    },
+    {
+      "snapshot": "late",
+      "sample_s": 150,
+      "source_line": 229,
+      "kind": "late",
+      "delay_s": 8
+    },
+    {
+      "snapshot": "late",
+      "sample_s": 160,
+      "source_line": 230,
+      "kind": "late",
+      "delay_s": 8
+    },
+    {
+      "snapshot": "late",
+      "sample_s": 170,
+      "source_line": 231,
+      "kind": "late",
+      "delay_s": 8
+    },
+    {
+      "snapshot": "late",
+      "sample_s": 180,
+      "source_line": 232,
+      "kind": "late",
+      "delay_s": 8
+    },
+    {
+      "snapshot": "late",
+      "sample_s": 190,
+      "source_line": 233,
+      "kind": "late",
+      "delay_s": 8
+    },
+    {
+      "snapshot": "late",
+      "sample_s": 200,
+      "source_line": 234,
+      "kind": "late",
+      "delay_s": 8
+    },
+    {
+      "snapshot": "late",
+      "sample_s": 210,
+      "source_line": 235,
+      "kind": "late",
+      "delay_s": 8
+    },
+    {
+      "snapshot": "late",
+      "sample_s": 220,
+      "source_line": 236,
+      "kind": "late",
+      "delay_s": 8
+    },
+    {
+      "snapshot": "late",
+      "sample_s": 230,
+      "source_line": 237,
+      "kind": "late",
+      "delay_s": 8
+    },
+    {
+      "snapshot": "late",
+      "sample_s": 240,
+      "source_line": 238,
+      "kind": "late",
+      "delay_s": 8
+    },
+    {
+      "snapshot": "late",
+      "sample_s": 250,
+      "source_line": 239,
+      "kind": "late",
+      "delay_s": 8
+    },
+    {
+      "snapshot": "late",
+      "sample_s": 260,
+      "source_line": 240,
+      "kind": "late",
+      "delay_s": 8
+    },
+    {
+      "snapshot": "late",
+      "sample_s": 270,
+      "source_line": 241,
+      "kind": "late",
+      "delay_s": 8
+    },
+    {
+      "snapshot": "late",
+      "sample_s": 280,
+      "source_line": 242,
+      "kind": "late",
+      "delay_s": 8
+    },
+    {
+      "snapshot": "late",
+      "sample_s": 290,
+      "source_line": 243,
+      "kind": "late",
+      "delay_s": 8
+    },
+    {
+      "snapshot": "out_of_range",
+      "sample_s": 0,
+      "source_line": 166,
+      "kind": "out_of_range",
+      "temperature_c": -11.0
+    },
+    {
+      "snapshot": "out_of_range",
+      "sample_s": 60,
+      "source_line": 172,
+      "kind": "out_of_range",
+      "temperature_c": 61.0
+    },
+    {
+      "snapshot": "out_of_range",
+      "sample_s": 120,
+      "source_line": 178,
+      "kind": "out_of_range",
+      "temperature_c": -11.0
+    },
+    {
+      "snapshot": "out_of_range",
+      "sample_s": 180,
+      "source_line": 184,
+      "kind": "out_of_range",
+      "temperature_c": 61.0
+    },
+    {
+      "snapshot": "out_of_range",
+      "sample_s": 240,
+      "source_line": 190,
+      "kind": "out_of_range",
+      "temperature_c": -11.0
+    },
+    {
+      "snapshot": "out_of_range",
+      "sample_s": 300,
+      "source_line": 196,
+      "kind": "out_of_range",
+      "temperature_c": 61.0
+    },
+    {
+      "snapshot": "out_of_range",
+      "sample_s": 360,
+      "source_line": 202,
+      "kind": "out_of_range",
+      "temperature_c": -11.0
+    },
+    {
+      "snapshot": "out_of_range",
+      "sample_s": 420,
+      "source_line": 208,
+      "kind": "out_of_range",
+      "temperature_c": 61.0
+    },
+    {
+      "snapshot": "outage",
+      "sample_s": 120,
+      "source_line": null,
+      "kind": "missing"
+    },
+    {
+      "snapshot": "outage",
+      "sample_s": 130,
+      "source_line": null,
+      "kind": "missing"
+    },
+    {
+      "snapshot": "outage",
+      "sample_s": 140,
+      "source_line": null,
+      "kind": "missing"
+    },
+    {
+      "snapshot": "outage",
+      "sample_s": 150,
+      "source_line": null,
+      "kind": "missing"
+    },
+    {
+      "snapshot": "outage",
+      "sample_s": 160,
+      "source_line": null,
+      "kind": "missing"
+    },
+    {
+      "snapshot": "outage",
+      "sample_s": 170,
+      "source_line": null,
+      "kind": "missing"
+    },
+    {
+      "snapshot": "outage",
+      "sample_s": 180,
+      "source_line": null,
+      "kind": "missing"
+    },
+    {
+      "snapshot": "outage",
+      "sample_s": 190,
+      "source_line": null,
+      "kind": "missing"
+    },
+    {
+      "snapshot": "outage",
+      "sample_s": 200,
+      "source_line": null,
+      "kind": "missing"
+    },
+    {
+      "snapshot": "recovery",
+      "sample_s": 40,
+      "source_line": 30,
+      "kind": "duplicates",
+      "kept_line": 31
+    },
+    {
+      "snapshot": "recovery",
+      "sample_s": 390,
+      "source_line": 67,
+      "kind": "duplicates",
+      "kept_line": 66
+    }
+  ]
+}

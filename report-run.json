@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-13",
+  "interface": "Gemini desktop app",
+  "mode_as_displayed": "Neon 高",
+  "method": "Two new chats. Each received a single prompt with nine synthetic events and sixteen bilingual statements. No answer key was supplied. Responses are retained as decision strings. The app did not expose a pinned backend model or a sampling seed.",
+  "baseline": {
+    "prompt_sha256": "eb99229da9451ac82161444d4e533ac72a36e825fbc4f9028e62c7bb8699facd",
+    "response": "YNYNYNYNYYNNYYNN"
+  },
+  "changed": {
+    "prompt_sha256": "fccd3a7824702392e73a9458563b7fc4a3726f5e736c2fc110d594819ecacc05",
+    "response": "NNYNYNYNYNNNNYNN"
+  }
+}
