@@ -2,7 +2,7 @@
 
 **Can a report be wrong when the number is right?** An earbud retest produces 9 mA on both sides. The report says the right ear passed, but it cites the left ear. Matching by value alone cannot catch that error.
 
-[Download the bilingual demo](Demo.html) · [Original two-page review · 70 tests](Review.pdf) · [Reproduced results](Results.md) · [Retest handoff](Handoff.md)
+[Download the bilingual demo](Demo.html) · [Original two-page review · 70 tests](Review.pdf) · [Reproduced results](Results.md) · [Retest handoff](Handoff.md) · [CT reconstruction lab](#4-how-many-projections-does-the-reconstruction-need)
 
 Open the downloaded HTML file locally. Change the left retest from 9 to 14 mA. The right reading stays the same. The next tab shows exactly which model judgments changed.
 
@@ -27,7 +27,7 @@ python3 -B verify.py > local-review.md
 diff -u Results.md local-review.md
 ```
 
-The verifier runs 75 automated tests. A clean replay returns 0 and the diff is empty. Six traces deliberately include failures. Successful verification means the checker reproduced the expected decisions.
+The verifier runs 90 automated tests. A clean replay returns 0 and the diff is empty. Six traces deliberately include failures. Successful verification means the checker reproduced the expected decisions.
 
 ## 1. Earbud reports and tool calls
 
@@ -99,6 +99,38 @@ Seven of the eight-sample runs straddle a boundary. Each contributes two flags, 
 
 A separate negative control exposed a blind spot. A non-finite reading or timestamp could leave an otherwise normal window unflagged. [The stream checker](continuity.py) now rejects those records before scoring and identifies the sensor and sample index. The original 288-window comparison is unchanged.
 
+## 4. How many projections does the reconstruction need?
+
+[Inspect the interactive profiles](ct-viewer.html) · [Read the measurements](ct-results.json) · [Review the numerical method](ct_recon.py) · [See the tests](test_ct_recon.py)
+
+A smoother background can hide a loss of detail. On this synthetic target the Hann window improves whole-image accuracy at 12 and 36 views. At 108 views it still suppresses background streaks, but Ram-Lak reproduces the target more closely. Download the self-contained HTML viewer, switch filters at 108 views and follow the rightmost bead on row 57. Click a different row to move the profile or export the selected samples as CSV.
+
+![Synthetic phantom and six filtered backprojections, comparing two filters at 12, 36 and 108 angles](ct-comparison.svg)
+
+| Views over 180° | Ram-Lak RMSE | Hann RMSE | Ram-Lak background RMS | Hann background RMS |
+| ---: | ---: | ---: | ---: | ---: |
+| 12 | 0.149253 | 0.112130 | 0.189025 | 0.134745 |
+| 36 | 0.059028 | 0.045826 | 0.065344 | 0.022814 |
+| 108 | 0.029727 | 0.039430 | 0.011129 | 0.002720 |
+
+**Forward model.** Nine additive ellipses form a disk, angled inserts, a ring and three small beads. Each of 193 detector positions samples a parallel ray at pitch 1/64. The simulator evaluates the exact chord of each ellipse, avoiding the reuse of a rasterized reference as the projection model. For semi-axes `a` and `b`, projected half-width `r` and ray offset `s` from the projected center, the chord inside the ellipse has length `2ab/r × sqrt(1 − (s/r)²)`. Its contribution is zero outside the ellipse. Both sparse scans take evenly spaced subsets of the 108 views.
+
+**Reconstruction.** The spatial ramp coefficients include the integration pitch. Convolution uses zero extension. The Hann variant convolves the ramp with weights ¼, ½, ¼. Linear interpolation and angular weights of π divided by the view count map the filtered readings back to 113 × 113 pixel centers. See Kak and Slaney, [Principles of Computerized Tomographic Imaging, chapter 3](https://engineering.purdue.edu/~malcolm/pct/CTI_Ch03.pdf), for the parallel-beam model and filtered backprojection.
+
+**Scoring.** Whole-image root mean square error covers the full square. Background RMS uses only the annulus with radii 0.86 through 0.98, where the reference equals zero. Both metrics include negative values and overshoot. Only the displayed image clips values to 0–1. The viewer stores profile samples at 1/4096 precision. The JSON reports six decimal places from the full-precision calculation.
+
+Run from the repository root. The final command expects an empty or new output directory.
+
+```sh
+python3 -B -m unittest -v test_ct_recon
+python3 -B ct_recon.py --check
+python3 -B ct_recon.py --out ct-build
+```
+
+All values use arbitrary units. This educational simulation uses ideal, noiseless line integrals. It contains no patient scans and makes no claim about diagnostic quality, radiation dose or scanner calibration.
+
 ## 中文概览
 
 这是从设备测试经历延伸出的个人项目。先查耳机报告引用的批次、耳侧和复测记录，再查上报缺失、补传重复或跨窗口的异常是否影响原始数据。所有设备记录均为模拟样例。两轮模型测试保存原始回答，复算时无需联网。
+
+下载 [CT 交互实验](ct-viewer.html) 后在浏览器里打开。先用 12 个角度比较两种滤波方式，再切到 108 个角度，观察中间一行最右边的小圆点。Hann 滤波让背景更干净，但在 108 个角度下，整幅图的误差反而更大。网页可切换剖面行并导出 CSV。数据来自理想几何模型，仅供教学。

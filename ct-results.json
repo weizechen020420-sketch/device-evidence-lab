@@ -1,0 +1,45 @@
+{
+  "synthetic": true,
+  "pixels_per_side": 113,
+  "detectors": 193,
+  "pitch": 0.015625,
+  "views_span_degrees": "[0, 180)",
+  "runs": [
+    {
+      "views": 12,
+      "filter": "Ram-Lak",
+      "rmse": 0.149253,
+      "background_rms": 0.189025
+    },
+    {
+      "views": 12,
+      "filter": "Hann",
+      "rmse": 0.11213,
+      "background_rms": 0.134745
+    },
+    {
+      "views": 36,
+      "filter": "Ram-Lak",
+      "rmse": 0.059028,
+      "background_rms": 0.065344
+    },
+    {
+      "views": 36,
+      "filter": "Hann",
+      "rmse": 0.045826,
+      "background_rms": 0.022814
+    },
+    {
+      "views": 108,
+      "filter": "Ram-Lak",
+      "rmse": 0.029727,
+      "background_rms": 0.011129
+    },
+    {
+      "views": 108,
+      "filter": "Hann",
+      "rmse": 0.03943,
+      "background_rms": 0.00272
+    }
+  ]
+}
