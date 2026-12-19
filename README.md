@@ -2,7 +2,7 @@
 
 **Can a report be wrong when the number is right?** An earbud retest produces 9 mA on both sides. The report says the right ear passed, but it cites the left ear. Matching by value alone cannot catch that error.
 
-[Download the bilingual demo](Demo.html) · [Two-page review](Review.pdf) · [Reproduced results](Results.md) · [Retest handoff](Handoff.md)
+[Download the bilingual demo](Demo.html) · [Original two-page review · 70 tests](Review.pdf) · [Reproduced results](Results.md) · [Retest handoff](Handoff.md)
 
 Open the downloaded HTML file locally. Change the left retest from 9 to 14 mA. The right reading stays the same. The next tab shows exactly which model judgments changed.
 
@@ -27,7 +27,7 @@ python3 -B verify.py > local-review.md
 diff -u Results.md local-review.md
 ```
 
-The verifier runs 70 automated tests. A clean replay returns 0 and the diff is empty. Six traces deliberately include failures. Successful verification means the checker reproduced the expected decisions.
+The verifier runs 75 automated tests. A clean replay returns 0 and the diff is empty. Six traces deliberately include failures. Successful verification means the checker reproduced the expected decisions.
 
 ## 1. Earbud reports and tool calls
 
@@ -84,6 +84,20 @@ Across 24 synthetic streams and 288 windows, the full-stream policy detected 168
 | Also check timing across boundaries | 168 | 4 |
 
 At 25% tolerance, adding cross-boundary timing alone found no additional faults. The final 24 detections depend on the tighter tolerance as well as checking across the boundary. These differences describe one controlled dataset.
+
+### What changes when a freeze starts one sample later?
+
+Run `python3 -B test_boundaries.py` to [sweep every start position](test_boundaries.py) in a 32-sample window. Each synthetic stream has a changing signal on both sides of a constant run. A run of eight or more should flag every window it touches. The test compares the exact window IDs, so a flag in the wrong window cannot cancel a miss.
+
+| Repeated samples | Start positions | Expected window flags | Observed flags | Positions with a mismatch |
+| ---: | ---: | ---: | ---: | ---: |
+| 7 | 32 | 0 | 0 | 0 |
+| 8 | 32 | 39 | 39 | 0 |
+| 9 | 32 | 40 | 40 | 0 |
+
+Seven of the eight-sample runs straddle a boundary. Each contributes two flags, giving 39 flags in 32 streams. The sweep checks rule implementation. A real idle process could produce identical readings.
+
+A separate negative control exposed a blind spot. A non-finite reading or timestamp could leave an otherwise normal window unflagged. [The stream checker](continuity.py) now rejects those records before scoring and identifies the sensor and sample index. The original 288-window comparison is unchanged.
 
 ## 中文概览
 

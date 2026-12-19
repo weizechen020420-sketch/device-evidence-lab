@@ -73,7 +73,7 @@ function draw(){
  document.documentElement.lang=en?'en':'zh-CN';$('lang').textContent=tr('English','简体中文');$('brand').textContent=tr('设备故障报告核验','Device fault report evaluation');
  html('tabs',[tr('01  耳机复测','01  Earbud logs'),tr('02  报告核验','02  Model check'),tr('03  异常调用','03  Tool faults'),tr('04  断网补传','04  Packet replay'),tr('05  传感器卡死','05  Frozen signal')].map((s,i)=>'<button data-tab="'+i+'" aria-pressed="'+(tab===i)+'">'+s+'</button>').join(''));listenTo('tab',v=>tab=+v);[ear,claims,fault,packet,stream][tab]();
  $('caption').textContent=tr('个人项目 · 使用模拟设备日志与两次模型实测记录，可离线操作。','Independent project · Synthetic device logs and two recorded model runs. Works offline.');
- $('foot').textContent=tr('70 项自动化测试','70 automated tests')
+ $('foot').textContent=tr('75 项自动化测试','75 automated tests')
 }
 $('lang').onclick=()=>{en=!en;draw()};draw()
 </script></html>

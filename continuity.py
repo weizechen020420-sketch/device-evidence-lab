@@ -136,7 +136,16 @@ def compare(samples, settings):
     streams = defaultdict(lambda: defaultdict(set))
     duplicates = set()
     width, period = settings.width, settings.period_ms
+    if type(width) is not int or width <= 0:
+        raise ValueError("window width must be a positive integer")
+    if (not all(math.isfinite(v) for v in (period, settings.low, settings.high))
+            or period <= 0 or settings.low >= settings.high):
+        raise ValueError("expected a finite positive period and ordered finite limits")
     for row in samples:
+        if type(row.index) is not int or row.index < 0:
+            raise ValueError("sample index must be a nonnegative integer")
+        if not (math.isfinite(row.time_ms) and math.isfinite(row.value)):
+            raise ValueError(f"non-finite timestamp or value at {row.sensor}[{row.index}]")
         payloads = streams[row.sensor][row.index]
         if payloads:
             duplicates.add((row.sensor, (row.index // width) * width))
@@ -161,7 +170,7 @@ def compare(samples, settings):
             if any(v <= settings.low or v >= settings.high for v in values):
                 shared.add("clipping")
             local[key], continuous[key] = shared.copy(), shared.copy()
-            if len(entries) >= width // 2 and max(values) - min(values) < 0.005 * (settings.high - settings.low):
+            if values and len(entries) >= width // 2 and max(values) - min(values) < 0.005 * (settings.high - settings.low):
                 local[key].add("flatline")
 
         # A timing error is charged to the later observation. Missing slots still consume time.
