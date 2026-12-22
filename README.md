@@ -1,14 +1,16 @@
-# Device fault report evaluation
+# Device Evidence Lab
 
-**Can a report be wrong when the number is right?** An earbud retest produces 9 mA on both sides. The report says the right ear passed, but it cites the left ear. Matching by value alone cannot catch that error.
+Samples 59 through 68 all have the same value. The freeze detector needs eight consecutive matches, but a window boundary splits the run into two groups of five. Resetting the counter at that boundary hides the fault.
+
+[Reproduce the detector comparison](ablation.py) with `python3 -B ablation.py`. The [results](Results.md#sensor-policy-ablation) separate the effect of carrying state across windows from changes to timing tolerance and plateau detection. The full policy still misses 24 faulty windows in the synthetic test set.
 
 [Download the bilingual demo](Demo.html) · [Original two-page review · 70 tests](Review.pdf) · [Reproduced results](Results.md) · [Retest handoff](Handoff.md) · [CT reconstruction lab](#4-how-many-projections-does-the-reconstruction-need)
 
 Open the downloaded HTML file locally. Change the left retest from 9 to 14 mA. The right reading stays the same. The next tab shows exactly which model judgments changed.
 
-## What this project checks
+## Test coverage
 
-I used three questions from device testing to build this independent project. All measurements, operating limits and packet logs are synthetic. There are no employer records or customer specifications in this repository.
+The measurements, limits and packet logs are synthetic. The earbud report checks share fixtures and validation code with [AI Release Eval](https://github.com/weizechen020420-sketch/ai-release-eval#readme). The signal and CT experiments run separately.
 
 | Engineering question | Test | Where to look |
 | --- | --- | --- |
