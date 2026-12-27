@@ -4,9 +4,9 @@ Samples 59 through 68 all have the same value. The freeze detector needs eight c
 
 [Reproduce the detector comparison](ablation.py) with `python3 -B ablation.py`. The [results](Results.md#sensor-policy-ablation) separate the effect of carrying state across windows from changes to timing tolerance and plateau detection. The full policy still misses 24 faulty windows in the synthetic test set.
 
-[Download the bilingual demo](Demo.html) · [Original two-page review · 70 tests](Review.pdf) · [Reproduced results](Results.md) · [Retest handoff](Handoff.md) · [CT reconstruction lab](#4-how-many-projections-does-the-reconstruction-need)
+[Download both demos and source (ZIP)](https://github.com/weizechen020420-sketch/device-evidence-lab/archive/refs/heads/main.zip) · [Original review (PDF, 70-test version)](Review.pdf) · [Reproduced results](Results.md) · [Retest handoff](Handoff.md) · [CT reconstruction lab](#4-how-many-projections-does-the-reconstruction-need)
 
-Open the downloaded HTML file locally. Change the left retest from 9 to 14 mA. The right reading stays the same. The next tab shows exactly which model judgments changed.
+Extract the ZIP and open `Demo.html` in a browser. Change the left retest from 9 to 14 mA. The right reading stays the same. The next tab shows exactly which model judgments changed.
 
 ## Test coverage
 
@@ -103,9 +103,9 @@ A separate negative control exposed a blind spot. A non-finite reading or timest
 
 ## 4. How many projections does the reconstruction need?
 
-[Inspect the interactive profiles](ct-viewer.html) · [Read the measurements](ct-results.json) · [Review the numerical method](ct_recon.py) · [See the tests](test_ct_recon.py)
+[Download the CT viewer and source (ZIP)](https://github.com/weizechen020420-sketch/device-evidence-lab/archive/refs/heads/main.zip) · [Read the measurements](ct-results.json) · [Review the numerical method](ct_recon.py) · [See the tests](test_ct_recon.py)
 
-A smoother background can hide a loss of detail. On this synthetic target the Hann window improves whole-image accuracy at 12 and 36 views. At 108 views it still suppresses background streaks, but Ram-Lak reproduces the target more closely. Download the self-contained HTML viewer, switch filters at 108 views and follow the rightmost bead on row 57. Click a different row to move the profile or export the selected samples as CSV.
+A smoother background can hide a loss of detail. On this synthetic target the Hann window improves whole-image accuracy at 12 and 36 views. At 108 views it still suppresses background streaks, but Ram-Lak reproduces the target more closely. Open `ct-viewer.html` in the extracted folder. Switch filters at 108 views and follow the rightmost bead on row 57. Click a different row to move the profile or export the selected samples as CSV.
 
 ![Synthetic phantom and six filtered backprojections, comparing two filters at 12, 36 and 108 angles](ct-comparison.svg)
 
@@ -135,4 +135,4 @@ All values use arbitrary units. This educational simulation uses ideal, noiseles
 
 这是从设备测试经历延伸出的个人项目。先查耳机报告引用的批次、耳侧和复测记录，再查上报缺失、补传重复或跨窗口的异常是否影响原始数据。所有设备记录均为模拟样例。两轮模型测试保存原始回答，复算时无需联网。
 
-下载 [CT 交互实验](ct-viewer.html) 后在浏览器里打开。先用 12 个角度比较两种滤波方式，再切到 108 个角度，观察中间一行最右边的小圆点。Hann 滤波让背景更干净，但在 108 个角度下，整幅图的误差反而更大。网页可切换剖面行并导出 CSV。数据来自理想几何模型，仅供教学。
+[下载压缩包](https://github.com/weizechen020420-sketch/device-evidence-lab/archive/refs/heads/main.zip)并解压，双击 `Demo.html` 查看耳机复测，双击 `ct-viewer.html` 查看 CT 实验。先用 12 个角度比较两种滤波方式，再切到 108 个角度，观察中间一行最右边的小圆点。Hann 滤波让背景更干净，但在 108 个角度下，整幅图的误差反而更大。网页可切换剖面行并导出 CSV。数据来自理想几何模型，仅供教学。
